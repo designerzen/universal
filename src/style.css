@@ -293,6 +293,16 @@ summary { cursor: pointer; width: fit-content; }
   .viewer-bar { position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 10px 0; gap: 6px; }
   .viewer-bar .pill { padding: 5px 11px; }
 }
+@media (max-width: 350px) {
+  #bar { gap: 0 8px; font-size: 0.82rem; }
+  .brand { font-size: 0.86rem; }
+  .bar-links { gap: 9px; }
+}
+/* On small screens the buttons stand below the plate, clear of its lettering. */
+@media (max-width: 760px), (max-height: 540px) {
+  .viewer .plate:not(:fullscreen) .view { padding-bottom: 52px; }
+  .viewer .plate:not(:fullscreen) .view-tools { bottom: 8px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }

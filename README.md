@@ -32,6 +32,7 @@ Below the nine movements is the plate room, a gallery of 154 plates. The 21 main
 | `src/plates/` | The drawings of the plate room, a dozen files loaded on demand |
 | `src/plates/kit.js` | Drawing kit for plates: lettering, hatching, arrows, coils, cones, dust, nebulae |
 | `src/stage.js` | Shared renderer and drawing helpers |
+| `src/lettering.js` | Keeps labels readable and clear of each other on small screens |
 | `src/ui/` | Page components |
 
 To add an exhibit, write a scene, register it in `src/scenes/index.js`, then describe it in `src/data/movements.js`.

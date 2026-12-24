@@ -6,6 +6,7 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js'
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js'
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js'
 import { POSITIONS } from './data/tones.js'
+import { fitLettering } from './lettering.js'
 
 export { THREE }
 export const TAU = Math.PI * 2
@@ -218,16 +219,10 @@ export class Stage {
     this.scene = this.view = this.camera = null
   }
 
-  // Lettering grows on small screens. Labels near the sides grow inwards only.
+  // Lettering grows on small screens; each frame then keeps it from colliding.
   fitLabels () {
-    this.grow = Math.min(1.55, Math.max(1, 560 / this.w))
-    this.labels.forEach((l) => this.fitLabel(l))
-  }
-
-  fitLabel ({ s, w, h }) {
-    const k = this.grow || 1; const x = s.position.x
-    s.scale.set(w * k, h * k, 1)
-    s.center.x = x > 3 ? 1 - 0.5 / k : x < -3 ? 0.5 / k : 0.5
+    this.grow = clamp(560 / Math.min(this.w, 1.35 * this.h / this.tall), 1, 1.55)
+    for (const l of this.labels) { l.on = false; l.s.scale.set(l.w, l.h, 1); l.s.center.set(0.5, 0.5) }
   }
 
   render (dt) {
@@ -237,6 +232,10 @@ export class Stage {
     this.dirty = false
     this.time += dt
     this.view.update?.(this.time, dt)
+    if (this.grow > 1 && this.labels.length) {
+      this.scene.updateMatrixWorld()
+      fitLettering(this.labels, this.camera, this.w, this.h, this.grow, dt)
+    }
     const r = renderer(this.w, this.h)
     if (!r) { this.canvas.closest('figure')?.classList.add('no-webgl'); return }
     // Three sizes points by the renderer's height, which here belongs to the largest
@@ -428,8 +427,10 @@ export class Stage {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, opacity, depthTest: depth, depthWrite: false }))
     s.scale.set(size * w / (px * 1.22), size * h / (px * 1.22), 1)
     s.position.set(...(pos.isVector3 ? pos.toArray() : pos))
+    s.name = String(text)
     s.renderOrder = 10
-    if (!fixed) { const l = { s, w: s.scale.x, h: s.scale.y }; this.labels.push(l); this.fitLabel(l) }
+    // `ink` is the share of the picture that is drawn on: the letters, or a backing plate.
+    if (!fixed) this.labels.push({ s, w: s.scale.x, h: s.scale.y, rows: rows.length, ink: plate ? [1, 1] : [(w - 28) / w, (h - 34) / h], on: false, k: 1, dx: 0, dy: 0 })
     return this.add(s, parent)
   }
 
