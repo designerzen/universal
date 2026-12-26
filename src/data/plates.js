@@ -73,6 +73,7 @@ const GR = rows('GR', [
   ['Figs. 11–12', 38, 'Life-death cycle and the 0–50 universal preponderance wheel', 'pendulum', 'r'],
   ['Fig. 13', 39, 'Mutual gravitative and radiative centres', 'seesaw', 'r'],
   ['Figs. 14–16', 45, 'Apparent distortion, refraction and light bending round a sun', 'orbits', 'r'],
+  ['p. 48', 48, 'Two tanks: dead when equal, alive when polarized', 'bridge', 'r', 'gr-48'],
   ['p. 52', 52, 'Polarized pith balls: repulsion and contact depolarization', 'vortex', 'r', 'gr-52']
 ])
 
@@ -141,8 +142,9 @@ const AS = rows('AS', [
 
 const ROOM = {
   charts: 'u1-15 u1-56 u1-105',
-  u1extra: 'u1-20 u1-46 u1-53 u1-61 u1-73 u1-83 u1-127 u1-143 u1-157 u1-195 u1-218 u1-227 u1-250 u1-265 u1-269 u1-270 as-35b as-212',
-  grc: 'gr-1-2 gr-3-4 gr-5 gr-6-8 gr-9 gr-10 gr-11-12 gr-13 gr-14-16 gr-52',
+  clocks: 'u1-20 u1-46 u1-53 u1-61 u1-73 u1-83 u1-127 u1-143 u1-157',
+  forces: 'u1-195 u1-218 u1-227 u1-250 u1-265 u1-269 u1-270 as-35b as-212',
+  grc: 'gr-1-2 gr-3-4 gr-5 gr-6-8 gr-9 gr-10 gr-11-12 gr-13 gr-14-16 gr-48 gr-52',
   wheels: 'u1-24 u1-33 u1-55 u1-74 u1-100 u1-103',
   octaves: 'u1-107 u1-109 u1-111 u1-113 u1-115',
   arch: 'u1-124 u1-126 u1-128 u1-130 u1-257 u1-259 sl-77-78 sl-67-68 ncu-87 as-8-10 as-19 as-47',

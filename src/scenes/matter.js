@@ -105,8 +105,8 @@ export function gyroscope (S) {
 // counter-clockwise through the bottom (SW charging -> bottom Carbon -> SE discharging);
 // even octaves sweep counter-clockwise through the top (NE charging -> top Silicon -> NW discharging).
 const spiralPos = (e, out) => {
-  const q = e.oct - 1 + e.f; const a = Math.PI + Math.PI * q; const r = q === 0 ? 0 : 0.48 + q * 0.425
-  return out.set(Math.cos(a) * r, Math.sin(a) * r, -1.9 + q * 0.19)
+  const q = e.oct - 1 + e.f; const a = Math.PI + Math.PI * q; const r = q === 0 ? 0 : 0.48 + q * 0.395
+  return out.set(Math.cos(a) * r, Math.sin(a) * r, 0.06 + q * 0.12)
 }
 const wr = (n) => [0, 0.42, 0.46, 0.5, 0.56, 0.62, 0.68, 0.98, 1.05, 1.6, 1.25][n]
 const wy = (n) => { let y = 0; for (let i = 1; i < n; i++) y += 2 * wr(i); return y }
@@ -154,7 +154,7 @@ export function elements (S) {
   aim(); k = 0.999
   curves.forEach((c) => c.pts.forEach((p, i) => p.copy(c.to[i])))
   const lines = S.group()
-  const rings = periodicDimensions(S, { rIn: 4.85, R: 7.75, parent: lines, full: false })
+  const rings = periodicDimensions(S, { rIn: 5.02, R: 7.85, parent: lines })
   const axis = S.group()
   S.line([[0, 5.1, 0], [0, -5.6, 0]], { width: 1, color: S.theme.line, dashed: true, parent: axis })
   S.label('INERTIA LINE', { size: 0.24, pos: [0, 5.35, 0], parent: axis, color: S.theme.dim })
