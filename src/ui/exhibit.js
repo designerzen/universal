@@ -33,12 +33,16 @@ function elementCard (stage, state) {
     pickO.value = String(e.oct)
     stage()?.set('select', id)
     const row = (t, v) => [h('dt', t), h('dd', v)]
+    const side = e.pos === 0 ? 'Equilibrium (inert gas)' : e.pos === 4 ? 'Bi-sexual crest (equal charge & discharge)' : e.pos < 4 ? 'Male preponderance · Electric domination (charging)' : 'Female preponderance · Magnetic domination (discharging)'
+    const valence = e.pos === 0 ? '0 (zero valence)' : e.pos === 4 ? '4± (double tone)' : `${p.label} (seeking ${p.n}${e.pos < 4 ? '−' : '+'})`
     body.style.setProperty('--hue', p.hue)
     body.replaceChildren(
       h('div.el-head', h('span.el-sym', { style: { '--deep': p.deep } }, e.sym || '?'), h('div', h('h4', e.name), h('p', `Octave ${e.oct}, position ${e.label}`))),
       h('dl', row('Status in 1926', e.lost ? 'Placed by Russell, not observed' : 'Known'),
         row('His atomic mass', e.mass === null ? 'Not given' : String(e.mass)), row('His melting point', e.melt === null ? 'Not given' : `${e.melt.toLocaleString('en')} °C`),
-        row('Tone', e.mid ? `Mid-tone between ${e.key.endsWith('+') ? '3+ and 4' : '4 and 3−'}` : `${p.note}, ${p.colour}`),
+        row('Tone & spectrum', e.mid ? `Mid-tone between ${e.key.endsWith('+') ? '3+ and 4' : '4 and 3−'}` : `${p.note}, ${p.colour}`),
+        row('Sex & sphere', side),
+        row('Valence & crystal', `${valence} · ${p.crystal}`),
         row('Mate', mate ? (mate.name === 'Unknown' ? `Unknown, at ${mate.label}` : h('button.link', { type: 'button', onclick: () => choose(mate.id) }, mate.name)) : e.pos === 4 ? 'Itself: a double tone' : 'None: at rest')),
       e.note ? h('p.el-note', e.note) : null)
   }

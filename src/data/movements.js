@@ -164,14 +164,15 @@ export const MOVEMENTS = [
       },
       {
         id: 'elements', scene: 'elements', wide: true, plate: 'The Russell periodic chart',
-        caption: 'Ten octaves of integrating light. Select any element to read his figures for it.',
+        caption: 'Ten octaves of integrating light wrapped in Russell’s concentric bands of dimensions. Select any element to read his figures for it.',
         title: 'One table, drawn three times',
         body: [
-          'Russell published his table as a spiral, as a serpentine of growing waves, and at last as the strings of a harp. They hold the same elements in the same order. Switch between them and watch each one travel.',
-          'Dashed discs are elements he predicted. Some of his gaps were genuine, among them the places later filled by technetium and promethium. The three octaves he placed below hydrogen have never been found, and there is no room for them.'
+          'Russell published his table as a spiral encircled by concentric dimension rings (Chart No. 1), as a serpentine of growing waves (Chart No. 2), and at last as the strings of a harp. They hold the same elements in the same order. Switch between them and watch each one travel.',
+          'The outer bands of the spiral chart map his other periodicities onto the same circle: gravitational and radiational tones, spectrum colours, musical notes, system formation, volume, heat, electric and magnetic charge, sex preponderance and crystallization hardness. Dashed discs are elements he predicted.'
         ],
         controls: [
           { k: 'layout', type: 'choice', label: 'Draw it as', value: 'spiral', options: [{ v: 'spiral', t: 'Spiral' }, { v: 'wave', t: 'Wave' }, { v: 'strings', t: 'Strings' }] },
+          { k: 'dims', type: 'choice', label: 'Dimension rings', value: 'all', options: [{ v: 'all', t: 'All rings' }, { v: 'tones', t: 'Spectrum & tones' }, { v: 'energy', t: 'Energy, heat & volume' }, { v: 'sex', t: 'Sex & domination' }, { v: 'off', t: 'Spiral only' }] },
           { k: 'filter', type: 'choice', label: 'Highlight', value: 'all', options: [{ v: 'all', t: 'Everything' }, { v: 'known', t: 'Known in 1926' }, { v: 'lost', t: 'Placed by Russell only' }, { v: 'inert', t: 'Inert gases' }, { v: 'crest', t: 'Carbon line' }] }
         ],
         cites: [['U1', 15, 'Russell Periodic Chart No. 1'], ['U1', 56, 'Chart No. 2, ten octaves of integrating light'], ['U1', 105, 'The ten-octave cycle'], ['U1', 113, 'The octave wheels, scan pp. 107 to 115'], ['U1', 110, 'Tables of the elements, scan pp. 110 to 118'], ['SL', 133, 'Figs. 69 and 70, both charts reprinted'], ['AS', 27, 'Fig. 5, the elements on nine strings']],

@@ -21,7 +21,7 @@ export const SCENES = {
   corners: { build: corners, camera: [5.2, 3.6, 8.6] },
   current: { build: current, camera: [2.6, 1.9, 11.8] },
   gyroscope: { build: gyroscope, camera: [5, 4.6, 11.2], target: [0, 1.7, 0] },
-  elements: { build: elements, camera: [0, -0.5, 15.4], target: [0, -0.1, 0] },
+  elements: { build: elements, camera: [0, -0.4, 26.2], target: [0, 0, 0] },
   mates: { build: mates, camera: [0.8, 1.6, 13.4], target: [0, 0.75, 0] },
   crystals: { build: crystals, camera: [1.4, 0.8, 12.6] },
   ratios: { build: ratios, camera: [5, 2.6, 11.4] },

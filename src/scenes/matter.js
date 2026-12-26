@@ -2,6 +2,7 @@ import { TAU, lerp, clamp, smooth, vec, THREE } from '../stage.js'
 import { POSITIONS, NOTE_HZ } from '../data/tones.js'
 import { ELEMENTS, OCTAVES } from '../data/elements.js'
 import { play } from '../sound.js'
+import { periodicDimensions } from '../periodicRings.js'
 
 // Atomic Suicide? Fig. 42 "Construction of one cycle of an electric current".
 export function current (S) {
@@ -100,9 +101,12 @@ export function gyroscope (S) {
 }
 
 // ---------------------------------------------------------------- the elements
+// Matches Russell Periodic Chart No. 1 (U1 scan p. 15): odd octaves sweep
+// counter-clockwise through the bottom (SW charging -> bottom Carbon -> SE discharging);
+// even octaves sweep counter-clockwise through the top (NE charging -> top Silicon -> NW discharging).
 const spiralPos = (e, out) => {
-  const q = e.oct - 1 + e.f; const a = Math.PI * q; const r = 0.7 + q * 0.4
-  return out.set(-Math.cos(a) * r, Math.sin(a) * r, -1.9 + q * 0.19)
+  const q = e.oct - 1 + e.f; const a = Math.PI + Math.PI * q; const r = q === 0 ? 0 : 0.48 + q * 0.425
+  return out.set(Math.cos(a) * r, Math.sin(a) * r, -1.9 + q * 0.19)
 }
 const wr = (n) => [0, 0.42, 0.46, 0.5, 0.56, 0.62, 0.68, 0.98, 1.05, 1.6, 1.25][n]
 const wy = (n) => { let y = 0; for (let i = 1; i < n; i++) y += 2 * wr(i); return y }
@@ -116,7 +120,7 @@ const harpPos = (e, out) => out.set((e.f - 0.5) * 11.4, 4.1 - (e.oct - 1) * 0.91
 const LAYOUT = { spiral: spiralPos, wave: wavePos, strings: harpPos }
 
 export function elements (S) {
-  let mode = 'spiral'; let filter = 'all'; let selected = null; let k = 1; let hover = null; let linked = ''
+  let mode = 'spiral'; let filter = 'all'; let dims = 'all'; let selected = null; let k = 1; let hover = null; let linked = ''
   const tone = (e) => S.tone(e.pos)
   const nodes = ELEMENTS.map((e) => {
     const c = document.createElement('canvas'); c.width = c.height = 96
@@ -150,12 +154,7 @@ export function elements (S) {
   aim(); k = 0.999
   curves.forEach((c) => c.pts.forEach((p, i) => p.copy(c.to[i])))
   const lines = S.group()
-  ;['spiral'].forEach(() => {
-    S.line([[-5, 0, 0.1], [5, 0, 0.1]], { width: 1, color: S.theme.line, parent: lines })
-    S.line([[0, -5, 0.1], [0, 5, 0.1]], { width: 1, color: S.theme.line, parent: lines, dashed: true })
-    S.label('CARBON LINE', { size: 0.24, pos: [0, 5.2, 0], parent: lines, color: S.theme.dim })
-    S.label('INERT GAS LINE', { size: 0.24, pos: [5.6, -0.42, 0], parent: lines, color: S.theme.dim })
-  })
+  const rings = periodicDimensions(S, { rIn: 4.85, R: 7.75, parent: lines, full: false })
   const axis = S.group()
   S.line([[0, 5.1, 0], [0, -5.6, 0]], { width: 1, color: S.theme.line, dashed: true, parent: axis })
   S.label('INERTIA LINE', { size: 0.24, pos: [0, 5.35, 0], parent: axis, color: S.theme.dim })
@@ -163,11 +162,18 @@ export function elements (S) {
   OCTAVES.forEach((o) => S.label(String(o.n), { size: 0.34, pos: [-6.3, 4.1 - (o.n - 1) * 0.91, 0], parent: nums, color: S.theme.dim }))
   const halo = S.ring(1, { width: 3 }); const haloG = S.group(); haloG.add(halo); halo.rotation.x = Math.PI / 2
   const mateL = S.line([[0, 0, 0], [0, 0.1, 0]], { width: 1.6, dashed: true })
+  const FOCUS = {
+    all: null,
+    tones: ['tones', 'lines', 'spec'],
+    energy: ['form', 'volume', 'heat', 'charge'],
+    sex: ['sex', 'dom']
+  }
   let vis = { spiral: 1, wave: 0, strings: 0 }
   return {
     set (key, v) {
       if (key === 'layout' && v !== mode) { mode = v; aim() }
       if (key === 'filter') filter = v
+      if (key === 'dims') dims = v
       if (key === 'select') selected = v
       if (key === 'hover') hover = v
     },
@@ -179,7 +185,16 @@ export function elements (S) {
         curves.forEach((c) => { c.pts.forEach((p, i) => p.lerpVectors(c.from[i], c.to[i], q)); S.setLine(c.l, c.pts, c.pts.map((_, i) => S.toneAt((i / c.n) * 8))) })
       }
       for (const m in vis) vis[m] = S.ease(vis[m], m === mode ? 1 : 0, dt, 6)
-      S.fade(lines, vis.spiral); S.fade(axis, vis.wave); S.fade(nums, vis.strings)
+      const ringAlpha = dims === 'off' ? 0 : vis.spiral
+      S.fade(lines, ringAlpha)
+      if (ringAlpha > 0.01) {
+        const keep = FOCUS[dims]
+        for (const [lk, grp] of Object.entries(rings.layers)) {
+          const on = !keep || keep.includes(lk)
+          S.fade(grp, ringAlpha * (on ? 1 : 0.14))
+        }
+      }
+      S.fade(axis, vis.wave); S.fade(nums, vis.strings)
       let sel = null; let mate = null
       nodes.forEach((n) => {
         const on = filter === 'all' || (filter === 'known' && !n.e.lost) || (filter === 'lost' && n.e.lost) || (filter === 'inert' && n.e.pos === 0) || (filter === 'crest' && n.e.pos === 4)

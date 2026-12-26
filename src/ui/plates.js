@@ -63,12 +63,12 @@ export function plateRoom () {
     grid.replaceChildren(...hit.slice(0, shown).map(card))
     more.hidden = hit.length <= shown; more.textContent = `Show all ${hit.length}`
   }
-  const pills = [['all', 'All books'], ...['U1', 'SL', 'NCU', 'AS'].map((b) => [b, BOOK[b].short])].map(([k, t]) => h('button.pill', { type: 'button', 'aria-pressed': String(k === book), onclick: (e) => { book = k; shown = STEP; pills.forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); draw() } }, t))
+  const pills = [['all', 'All books'], ...['U1', 'GR', 'SL', 'NCU', 'AS'].map((b) => [b, BOOK[b].short])].map(([k, t]) => h('button.pill', { type: 'button', 'aria-pressed': String(k === book), onclick: (e) => { book = k; shown = STEP; pills.forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); draw() } }, t))
   draw()
   const drawn = PLATES.filter((p) => p.room).length
   return h('section.panel', { id: 'index', 'aria-labelledby': 'index-h' },
     h('div.panel-head', h('h3', { id: 'index-h' }, 'The plate room'),
-      h('p', `Every plate in The Universal One, and the numbered figures of three later books, rebuilt in three dimensions. ${PLATES.length - drawn} of them are covered by the main exhibits above. The other ${drawn} open here, with each figure drawn separately.`)),
+      h('p', `Every plate in The Universal One, and the numbered figures of four later books, rebuilt in three dimensions. ${PLATES.length - drawn} of them are covered by the main exhibits above. The other ${drawn} open here, with each figure drawn separately.`)),
     h('div.index-tools', h('div.pills', { role: 'group', 'aria-label': 'Filter by book' }, pills),
       h('label.search', { for: 'plate-q' }, h('span', 'Search'), h('input', { id: 'plate-q', type: 'search', placeholder: 'tornado, octave, Fig. 42', oninput: (e) => { q = e.target.value.trim().toLowerCase(); shown = STEP; draw() } }))),
     count, grid, more)
