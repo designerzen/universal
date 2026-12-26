@@ -19,7 +19,7 @@ Every push to `main` builds the site and publishes it to GitHub Pages at <https:
 
 The page follows Russell's own octave formula, `0 1+ 2+ 3+ 4 3− 2− 1− 0`. Each of the nine positions is a movement, coloured with its place in his spectrum.
 
-Below the nine movements is the plate room, a gallery of 183 plates across five books (*The Universal One*, *The Russell Genero-Radiative Concept*, *The Secret of Light*, *A New Concept of the Universe*, and *Atomic Suicide?*). The 21 main exhibits cover 49 of them; the other 134 open in the 3D plate viewer, including full-dimension recreations of Periodic Charts No. 1 and No. 2. Every plate has its own address, such as `#plate-u1-15` or `#plate-sl-1-3`.
+Below the nine movements is the plate room, a deduplicated gallery of 151 unique plates covering 183 book appearances across five books (*The Universal One*, *The Russell Genero-Radiative Concept*, *The Secret of Light*, *A New Concept of the Universe*, and *Atomic Suicide?*). Cross-book reprints and multi-cited exhibits are merged onto one canonical card listing all of their book appearances. Twenty main exhibits have one card each, and the other 131 open in the 3D plate viewer. Every plate has its own address, such as `#plate-u1-15` or `#plate-sl-1-3`.
 
 | Path | What it holds |
 | --- | --- |

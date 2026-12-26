@@ -554,12 +554,12 @@ export default {
     }
   },
 
-  // ---- SL p. 110: The Cosmic Clock (Full-page plate before Part III)
-  'sl-110': {
+  // ---- U1 p. 53 (reprinted SL p. 110 & AS Fig. 76): The Cosmic Clock
+  'u1-53': {
     look: 'paper',
     camera: [1.5, 1.5, 11.4],
     note: [
-      'The Cosmic Clock placed at the opening of Part Three of The Secret of Light. Corner polarity signs frame concentric rings numbered 0 to 4 and back, surrounding an inner ten-octave spiral.',
+      'The Cosmic Clock from The Universal One (scan p. 53), reprinted at the opening of Part Three of The Secret of Light (p. 110) and again as Fig. 76 of Atomic Suicide?. Corner polarity signs frame concentric rings numbered 0 to 4 and back, surrounding an inner ten-octave spiral.',
       'Two opposing hands swing away from zero by equal amounts on each half of the dial.'
     ],
     build (S) {
@@ -592,14 +592,6 @@ export default {
       flat(S, 'THE COSMIC CLOCK', { pos: [0, -3.75, 0], size: 0.28, weight: 700 })
       return (t) => { const sw = 0.78 + 0.35 * Math.sin(t * 0.5); h1.rotation.z = sw; h2.rotation.z = -sw }
     }
-  },
-
-  // ---- NCU p. 140: The Cosmic Clock (Sunburst Spectrum Dial)
-  'ncu-140': {
-    look: 'paper',
-    camera: [1.6, 1.2, 11.8],
-    note: 'The sunburst Cosmic Clock closing the main text of A New Concept of the Universe, immediately before Lao Russell’s Epilogue. Both halves cycle through the spectrum from infra-red to ultra-violet around a 0–4–0 dial.',
-    build: sunburstClock
   },
 
   // ---- AS p. 134 (second Fig. 35): Meson Theory — Spinning Bare Nucleon & Meson Cloud

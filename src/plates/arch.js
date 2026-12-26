@@ -338,17 +338,17 @@ export default {
   },
   'sl-77-78': {
     camera: [2.4, 2, 13.5], target: [0, 0.8, -0.6],
-    note: 'The same arch drawn twice. Fig. 77 puts arrows on every element, one pair for integration and one for disintegration, which Russell says balance at once. Fig. 78 shows each tonal pair as bars that run to a zero of rest, so that no pair exceeds zero.',
+    note: 'The same arch drawn twice. Fig. 78 shows each tonal pair as bars that run to a zero of rest, so that no pair exceeds zero. Fig. 77 puts arrows on every element, one pair for integration and one for disintegration.',
     figs: [
+      { v: '78', t: 'Fig. 78', note: 'Each bar joins a red element to its blue mate through a zero at the centre, one level at a time. The octaves stand one behind another, so the stack of bars at each level is a stack of octaves.',
+        build (S) {
+          splitArch(S, arch(S))
+        } },
       { v: '77', t: 'Fig. 77', note: 'Inner arrows point towards integration and outer arrows towards disintegration. Every element carries arrows both ways, which for Russell means that no gain comes without an equal loss.',
         build (S) {
           const A = arch(S); hardness(S, A, { both: true })
           const lab = (str, y) => T(S, str, 0, y, 0, { size: 0.24, weight: 700 })
           lab('INNER ARROWS\nINDICATE THE\nDIRECTION OF\nINCREASING\nINTEGRATION', A.yL(2) + 0.55); lab('OUTER ARROWS\nINDICATE THE\nDIRECTION OF\nINCREASING\nDISINTEGRATION', A.yL(1) - 0.1)
-        } },
-      { v: '78', t: 'Fig. 78', note: 'Each bar joins a red element to its blue mate through a zero at the centre, one level at a time. The octaves stand one behind another, so the stack of bars at each level is a stack of octaves.',
-        build (S) {
-          splitArch(S, arch(S))
         } }
     ]
   },

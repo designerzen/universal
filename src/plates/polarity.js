@@ -135,25 +135,9 @@ export default {
     ]
   },
   'as-11-16': {
-    camera: [1.6, 1.0, 10.4],
-    note: 'Atomic Suicide? reprints the father-mother drawings with new lettering, then adds the same idea as anodes, as the two sexes and as their union. Russell says polarity, sex and electric potential are one thing seen from different sides.',
+    camera: [1.2, 1.4, 10.6],
+    note: 'Atomic Suicide? adds anodes, cathodes and sex division/union (Figs. 14–16) alongside reprinted father-mother drawings (Figs. 11–13). Russell says polarity, sex and electric potential are one thing seen from different sides.',
     figs: [
-      { v: '11', t: 'Fig. 11', camera: [1.4, 1.2, 11.4], note: 'The first four drawings of the New Concept plate in one frame. Both poles carry plus here, and several equators are also marked as cathodes.',
-        build (S) {
-          const { f, mp } = ends(S)
-          const spin = []
-          twin(S, 1.55, [f, mp, mp, f], [['EQUATOR'], ['EQUATOR', 'CATHODE']]); spin.push(swirl(S, [-0.8, 1.55, 0], undefined, S.tone(6)), swirl(S, [0.8, 1.55, 0], undefined, S.tone(6)))
-          pairs(S, -1.2, [mp, f, mp, f]); divide(S, -2.4, 2.7, 1.0)
-          return (t, dt) => spin.forEach((n) => { n.rotation.y += dt * 0.4 })
-        } },
-      { v: '12', t: 'Fig. 12', camera: [1.6, 1.0, 11.4], note: 'The united sphere above and the coil pair below, with the axis of gravity running through both.',
-        build (S) {
-          const run = coils(S, -1.7)
-          const g = united(S, 1.9, { names: ['POSITIVE', 'POSITIVE'], signs: ['+', '+'], split: true })
-          flat(S, 'AXIS OF', { pos: [-2.7, -1.4, 0.8], size: 0.26, spacing: 0.2 }); flat(S, 'GRAVITY', { pos: [2.7, -1.4, 0.8], size: 0.26, spacing: 0.2 })
-          return (t, dt) => { run(t, dt); g.rotation.y += dt * 0.25 }
-        } },
-      { v: '13', t: 'Fig. 13', camera: [1.8, 1.8, 10.4], note: 'The fan of rings, with mother on one side, father on the other and the axis of gravity along the outer rays.', build: (S) => fan(S, { signs: ['+', '+'], gravity: true }) },
       { v: '14', t: 'Fig. 14', camera: [1.2, 1.4, 10.6], note: 'A cathode between two anodes. Russell says the cathode is the still point from which motion starts, and the anodes are where it builds up.',
         build (S) {
           const red = S.tone(2); const blue = S.tone(6); const arcs = []
@@ -199,7 +183,23 @@ export default {
             arrowOn(S, [[x - 0.45, -2.3, 0], [x - 0.05, -2.3, 0]], { head: 0.16, width: 2 }); arrowOn(S, [[x + 0.45, -2.3, 0], [x + 0.05, -2.3, 0]], { head: 0.16, width: 2 })
           }
           return (t) => pulse.forEach(([a, s], i) => { a.position.x = -s * 0.16 * (0.5 + 0.5 * Math.sin(t * 1.6)) })
-        } }
+        } },
+      { v: '11', t: 'Fig. 11', camera: [1.4, 1.2, 11.4], note: 'The first four drawings of the New Concept plate in one frame. Both poles carry plus here, and several equators are also marked as cathodes.',
+        build (S) {
+          const { f, mp } = ends(S)
+          const spin = []
+          twin(S, 1.55, [f, mp, mp, f], [['EQUATOR'], ['EQUATOR', 'CATHODE']]); spin.push(swirl(S, [-0.8, 1.55, 0], undefined, S.tone(6)), swirl(S, [0.8, 1.55, 0], undefined, S.tone(6)))
+          pairs(S, -1.2, [mp, f, mp, f]); divide(S, -2.4, 2.7, 1.0)
+          return (t, dt) => spin.forEach((n) => { n.rotation.y += dt * 0.4 })
+        } },
+      { v: '12', t: 'Fig. 12', camera: [1.6, 1.0, 11.4], note: 'The united sphere above and the coil pair below, with the axis of gravity running through both.',
+        build (S) {
+          const run = coils(S, -1.7)
+          const g = united(S, 1.9, { names: ['POSITIVE', 'POSITIVE'], signs: ['+', '+'], split: true })
+          flat(S, 'AXIS OF', { pos: [-2.7, -1.4, 0.8], size: 0.26, spacing: 0.2 }); flat(S, 'GRAVITY', { pos: [2.7, -1.4, 0.8], size: 0.26, spacing: 0.2 })
+          return (t, dt) => { run(t, dt); g.rotation.y += dt * 0.25 }
+        } },
+      { v: '13', t: 'Fig. 13', camera: [1.8, 1.8, 10.4], note: 'The fan of rings, with mother on one side, father on the other and the axis of gravity along the outer rays.', build: (S) => fan(S, { signs: ['+', '+'], gravity: true }) }
     ]
   },
   'as-17-18': {

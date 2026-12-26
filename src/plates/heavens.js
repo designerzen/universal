@@ -310,20 +310,14 @@ function andromeda (S) {
 export default {
   'ncu-131-133': {
     camera: [1.8, 0.9, 11.6], target: [0, 0, -0.3],
-    note: ['Fig. 131 shows a coil of rings that widens from both ends toward a bright disc seen edge on. Russell says the loops multiply darkness into incandescence, which is then divided to become darkness again.', 'Figs. 132 and 133 show two spirals with arrows both ways: compression of darkness into light, and expansion of light back into darkness.'],
+    note: ['Fig. 131 shows a coil of rings that widens from both ends toward a bright disc seen edge on. Figs. 132 and 133 show two spirals with arrows both ways: compression of darkness into light, and expansion of light back into darkness.', 'Atomic Suicide? (Figs. 53–55) reprints the same three drawings with explicit labels for charge, discharge, compression and expansion.'],
     figs: [
-      { v: '131', t: 'Fig. 131', build: (S) => horn(S, false) },
-      { v: '132', t: 'Fig. 132', camera: [1.2, 0.6, 9.2], target: [0, 0, 0], build: (S) => hv1(S, false) },
-      { v: '133', t: 'Fig. 133', camera: [1.2, 0.6, 9.2], target: [0, 0, 0], build: (S) => m101(S, false) }
-    ]
-  },
-  'as-53-55': {
-    camera: [1.8, 0.9, 11.6], target: [0, 0, -0.3],
-    note: ['The same three drawings as Figs. 131 to 133 of A New Concept of the Universe, here with words. The coil takes charge in at one end and discharges at the other, with death named at the disc.', 'Russell calls the two spirals expansion and compression, discharge by the equators and charge by the poles.'],
-    figs: [
-      { v: '53', t: 'Fig. 53', build: (S) => horn(S, true) },
-      { v: '54', t: 'Fig. 54', camera: [1.2, 0.7, 9.6], target: [0, 0.2, 0], build: (S) => hv1(S, true) },
-      { v: '55', t: 'Fig. 55', camera: [1.2, 0.7, 9.6], target: [0, 0.2, 0], build: (S) => m101(S, true) }
+      { v: '131', t: 'NCU Fig. 131', build: (S) => horn(S, false) },
+      { v: '132', t: 'NCU Fig. 132', camera: [1.2, 0.6, 9.2], target: [0, 0, 0], build: (S) => hv1(S, false) },
+      { v: '133', t: 'NCU Fig. 133', camera: [1.2, 0.6, 9.2], target: [0, 0, 0], build: (S) => m101(S, false) },
+      { v: '53', t: 'AS Fig. 53', build: (S) => horn(S, true) },
+      { v: '54', t: 'AS Fig. 54', camera: [1.2, 0.7, 9.6], target: [0, 0.2, 0], build: (S) => hv1(S, true) },
+      { v: '55', t: 'AS Fig. 55', camera: [1.2, 0.7, 9.6], target: [0, 0.2, 0], build: (S) => m101(S, true) }
     ]
   },
   'ncu-134-139': {

@@ -286,12 +286,12 @@ export default {
   },
   'ncu-126-130': {
     camera: [1.2, 1.4, 14.6],
-    note: ['Russell winds the loops of an electric current into cones that meet point to point at a zero equator. He says the same winding builds solar and stellar systems, and that the outward force unwinds them for the next turn.', 'In Figs. 129 and 130 each side holds two cones with opposite tapers, marked A and B with their signs. Fig. 128 is not on the page.'],
+    note: ['Russell winds the loops of an electric current into cones that meet point to point at a zero equator. In Figs. 129 and 130 each side holds two cones with opposite tapers (Fig. 128 is not on the page).', 'Atomic Suicide? (Figs. 43–44) reprints the same loop drawings with labels for life, death, charge and discharge.'],
     figs: [
-      { v: '126', t: 'Fig. 126', camera: [1.8, 1.3, 10.5], note: 'Two cones wound from the rim inward to a point, meeting at the zero equator, with the turning of the rims marked.', build (S) { const g = loops(S, 'tie'); S.line([[0, -2.4, 0], [0, 2.4, 0]], { width: 1.2, color: S.theme.dim }); flat(S, 'EQUATOR', { pos: [-0.22, 2.9, 0], rot: [0, 0, 0], size: 0.24 }); return (t, dt) => g.userData.step(dt) } },
-      { v: '127', t: 'Fig. 127', camera: [1.8, 1.3, 10.5], note: 'One spindle of rings, widest near its middle, with a ring turning at one end and a tight coil at the other.', build (S) { const g = loops(S, 'spindle'); return (t, dt) => g.userData.step(dt) } },
+      { v: '126', t: 'NCU Fig. 126', camera: [1.8, 1.3, 10.5], note: 'Two cones wound from the rim inward to a point, meeting at the zero equator, with the turning of the rims marked.', build (S) { const g = loops(S, 'tie'); S.line([[0, -2.4, 0], [0, 2.4, 0]], { width: 1.2, color: S.theme.dim }); flat(S, 'EQUATOR', { pos: [-0.22, 2.9, 0], rot: [0, 0, 0], size: 0.24 }); return (t, dt) => g.userData.step(dt) } },
+      { v: '127', t: 'NCU Fig. 127', camera: [1.8, 1.3, 10.5], note: 'One spindle of rings, widest near its middle, with a ring turning at one end and a tight coil at the other.', build (S) { const g = loops(S, 'spindle'); return (t, dt) => g.userData.step(dt) } },
       {
-        v: '129', t: 'Fig. 129', note: 'The line drawing of the whole system: four cones crossing at zero, with a ringed globe X at each end. Blue marks minus, red marks plus.',
+        v: '129', t: 'NCU Fig. 129', note: 'The line drawing of the whole system: four cones crossing at zero, with a ringed globe X at each end. Blue marks minus, red marks plus.',
         build (S) {
           const g = loops(S, 'x', { R: 2, L: 3.4, tint: (s, w) => (s * (w === 'Q' ? 1 : -1) > 0 ? S.tone(2) : S.tone(6)) })
           const run = ends(S, 5.2, { labels: true }); marks(S, 2, 3.4)
@@ -300,21 +300,15 @@ export default {
         }
       },
       {
-        v: '130', t: 'Fig. 130', note: 'The same system as a chalk drawing. The loops crowd toward the equator and the two ends stretch into bright spindles.',
+        v: '130', t: 'NCU Fig. 130', note: 'The same system as a chalk drawing. The loops crowd toward the equator and the two ends stretch into bright spindles.',
         build (S) {
           const g = loops(S, 'x', { R: 2, L: 3.4, width: 2.6, turns: 14, tint: (s, w) => (s * (w === 'Q' ? 1 : -1) > 0 ? S.tone(2) : S.tone(6)) })
           marks(S, 2, 3.4); spindles(S, 4.9); S.line([[0, -3.4, 0], [0, 3.4, 0]], { width: 1.1, color: S.theme.dim })
           return (t, dt) => g.userData.step(dt)
         }
-      }
-    ]
-  },
-  'as-43-44': {
-    camera: [1.6, 1.4, 13.5],
-    note: ['Atomic Suicide? reprints the same pair of drawings and names what they show: the winding of a current and of the heavens as one cycle of life and death.', 'Charge is the winding in, discharge the unwinding, and the zero equator sits between them.'],
-    figs: [
+      },
       {
-        v: '43', t: 'Fig. 43', camera: [1.6, 1.2, 16.4], target: [0, 1.4, 0],
+        v: '43', t: 'AS Fig. 43', camera: [1.6, 1.2, 16.4], target: [0, 1.4, 0], note: 'Atomic Suicide? Fig. 43 combines the tie, spindle and crossed-cone loop diagrams in one plate.',
         build (S) {
           const g = loops(S, 'x', { R: 2, L: 3.4 })
           const run = ends(S, 5.4, { labels: true })
@@ -325,7 +319,7 @@ export default {
         }
       },
       {
-        v: '44', t: 'Fig. 44', camera: [1.0, 1.1, 14.2],
+        v: '44', t: 'AS Fig. 44', camera: [1.0, 1.1, 14.2], note: 'Atomic Suicide? Fig. 44 labels the chalk loop drawing with life, death, charge, discharge, red and blue.',
         build (S) {
           const g = loops(S, 'x', { R: 2, L: 3.4, width: 2.6, turns: 14, tint: (s) => (s < 0 ? S.tone(6) : S.tone(2)) })
           spindles(S, 4.9, false)

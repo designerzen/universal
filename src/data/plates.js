@@ -1,6 +1,11 @@
-// Every plate and numbered figure catalogued for this site. "d" plates are the
-// subject of one of the main exhibits. "r" plates are drawn in the plate room, in
-// the module of src/plates named by ROOM, and their exhibit gives the context.
+// Every plate and numbered figure catalogued across five books.
+// "d" entries map to one of the 21 main exhibits; "r" entries open in the
+// 3D plate room (loaded from src/plates/<room>.js).
+//
+// Duplicate reprints across books and multiple book references to the same
+// main exhibit are folded into one canonical entry with an `also` list, so the
+// Plate Room shows every unique drawing once while preserving every book and
+// page citation for filtering, search and the viewer.
 //
 // Pages: U1 = Internet Archive scan page; GR = printed page; SL = page number in
 // the scan's footer; NCU and AS = printed page. A run of figures gives the page of the first.
@@ -11,7 +16,7 @@ const U1 = [
   [26, 'The Cosmic Pendulum', 'pendulum', 'd'], [31, 'All direction is curved, all motion is spiral', 'spirals', 'd'],
   [33, 'The appearance and disappearance of matter', 'bridge', 'r'],
   [46, 'The Law: induction and conduction', 'vortex', 'r'],
-  [53, 'The Cosmic Clock', 'pendulum', 'd'],
+  [53, 'The Cosmic Clock', 'pendulum', 'r'],
   [55, 'Locked potential points and tones', 'pendulum', 'r'], [56, 'Chart No. 2: ten octaves of integrating light', 'elements', 'r'],
   [61, 'All power is from the One and returns to the One', 'pendulum', 'r'],
   [73, 'The Cosmic Clock (sunburst spectrum dial)', 'pendulum', 'r'],
@@ -136,7 +141,7 @@ const AS = rows('AS', [
 
 const ROOM = {
   charts: 'u1-15 u1-56 u1-105',
-  u1extra: 'u1-20 u1-46 u1-61 u1-73 u1-83 u1-127 u1-143 u1-157 u1-195 u1-218 u1-227 u1-250 u1-265 u1-269 u1-270 sl-110 ncu-140 as-35b as-212',
+  u1extra: 'u1-20 u1-46 u1-53 u1-61 u1-73 u1-83 u1-127 u1-143 u1-157 u1-195 u1-218 u1-227 u1-250 u1-265 u1-269 u1-270 as-35b as-212',
   grc: 'gr-1-2 gr-3-4 gr-5 gr-6-8 gr-9 gr-10 gr-11-12 gr-13 gr-14-16 gr-52',
   wheels: 'u1-24 u1-33 u1-55 u1-74 u1-100 u1-103',
   octaves: 'u1-107 u1-109 u1-111 u1-113 u1-115',
@@ -146,14 +151,60 @@ const ROOM = {
   planets: 'u1-235 u1-237 u1-239 u1-241 u1-249 sl-16 sl-36-38 sl-50-58 sl-59-60 sl-64-65 sl-71',
   light: 'sl-1-3 sl-5-6 sl-7-8 sl-9-12 sl-13-14 sl-15 sl-17-20',
   poles: 'sl-21-24 sl-25-28 sl-29-31 sl-32-35 sl-39-45',
-  chalk: 'ncu-16 ncu-71 ncu-75-77 ncu-85 ncu-126-130 ncu-158-161 ncu-162-169 ncu-170-172 ncu-173 ncu-174 as-43-44',
-  heavens: 'ncu-131-133 ncu-134-139 ncu-140-145 ncu-146-147 ncu-148-149 as-3-4 as-29 as-36-40 as-51 as-53-55',
+  chalk: 'ncu-16 ncu-71 ncu-75-77 ncu-85 ncu-126-130 ncu-158-161 ncu-162-169 ncu-170-172 ncu-173 ncu-174',
+  heavens: 'ncu-131-133 ncu-134-139 ncu-140-145 ncu-146-147 ncu-148-149 as-3-4 as-29 as-36-40 as-51',
   polarity: 'ncu-78-83 as-11-16 as-17-18 as-35 as-46 as-49-50 as-56-57',
   cubes: 'as-59 as-62 as-67 as-69-70 as-71-76 as-77-79 as-80-81'
 }
 const HOME = Object.fromEntries(Object.entries(ROOM).flatMap(([k, v]) => v.split(' ').map((id) => [id, k])))
 
-export const PLATES = [...U1, ...GR, ...SL, ...NCU, ...AS].map(({ how, ...p }) => {
+// Cross-book reprints folded into their canonical plate. Each alias still resolves
+// if opened directly by URL hash.
+export const ALIASES = {
+  'sl-110': 'u1-53',
+  'ncu-140': 'u1-73',
+  'as-43-44': 'ncu-126-130',
+  'as-53-55': 'ncu-131-133',
+  'sl-69-70': 'u1-15',
+  'ncu-176-177': 'u1-15'
+}
+
+const RAW = [...U1, ...GR, ...SL, ...NCU, ...AS].map(({ how, ...p }) => {
   const id = (p.id || `${p.b}-${p.b === 'U1' ? p.p : p.ref.replace(/^Figs?. /, '').replace('–', '-')}`).toLowerCase()
-  return { id, ...p, room: how === 'r' ? HOME[id] : null }
+  return { id, ...p, how, room: how === 'r' ? HOME[id] : null }
 })
+
+export const TOTAL_CITATIONS = RAW.length
+
+// Deduplicate: cross-book reprints merge via ALIASES, and multiple "d" entries
+// pointing to the same main exhibit merge onto the first canonical card for that exhibit.
+const byId = new Map()
+const byExhibit = new Map()
+const unique = []
+
+for (const item of RAW) {
+  const targetId = ALIASES[item.id]
+  if (targetId) {
+    const host = byId.get(targetId)
+    if (host) {
+      host.also.push({ b: item.b, p: item.p, ref: item.ref, t: item.t })
+      // Both periodic charts (SL 69-70, NCU 176-177) also reprint Chart No. 2 (u1-56).
+      if (targetId === 'u1-15') byId.get('u1-56')?.also.push({ b: item.b, p: item.p, ref: item.ref, t: item.t })
+      continue
+    }
+  }
+  if (!item.room) {
+    const host = byExhibit.get(item.ex)
+    if (host) {
+      host.also.push({ b: item.b, p: item.p, ref: item.ref, t: item.t })
+      continue
+    }
+  }
+  const { how, ...clean } = item
+  const entry = { ...clean, also: [] }
+  unique.push(entry)
+  byId.set(entry.id, entry)
+  if (!entry.room) byExhibit.set(entry.ex, entry)
+}
+
+export const PLATES = unique
